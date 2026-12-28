@@ -763,3 +763,11 @@ def test_template_with_no_elements():
 
     assert not tmpl.keys
     assert "a" not in tmpl
+
+
+def test_template_getitem_without_default_text():
+    element = {"name": "total", "type": "T", "x1": 20, "y1": 20, "x2": 60, "y2": 25}
+    tmpl = Template(elements=[element])
+    assert tmpl["total"] is None
+    tmpl["total"] = "42"
+    assert tmpl["total"] == "42"
