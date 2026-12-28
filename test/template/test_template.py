@@ -763,3 +763,18 @@ def test_template_with_no_elements():
 
     assert not tmpl.keys
     assert "a" not in tmpl
+
+
+def test_template_split_multicell_without_font_and_size():
+    # font and size are optional: rendering defaults them to helvetica 10pt
+    element = {"name": "body", "type": "T", "x1": 20, "y1": 20, "x2": 60, "y2": 25}
+    text = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam"
+    tmpl = Template(
+        elements=[
+            dict(element),
+            dict(element, name="explicit", font="helvetica", size=10),
+        ]
+    )
+    lines = tmpl.split_multicell(text, "body")
+    assert len(lines) > 1
+    assert lines == tmpl.split_multicell(text, "explicit")
